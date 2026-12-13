@@ -123,6 +123,9 @@ func _refresh() -> void:
 			_hud.set_message(tr("MSG_END"))
 			var text := tr(_end_key).format([
 				_money(_game.winnings), _game.own_box, _money(_game.amounts[_game.own_box])])
+			var own_amount: int = _game.amounts[_game.own_box]
+			if not _game.accepted_deal and GameState.GIFTS.has(own_amount):
+				text += "\n" + tr("MSG_GIFT").format([tr(GameState.GIFTS[own_amount])])
 			_hud.show_end(text)
 
 

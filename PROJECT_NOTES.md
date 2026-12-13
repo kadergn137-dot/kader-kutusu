@@ -10,6 +10,9 @@
 
 - Kod deposu: github.com/kadergn137-dot/kader-kutusu (gizli, main dalı). Kullanıcı GitHub Desktop ile günceller.
 
+## Hediyeler
+- ₺1: paraya ek 2 kişilik hafta sonu tatili. ₺25.000: ek kahve makinesi. Yalnızca kutudan kazanılırsa (teklif kabulünde değil).
+
 ## Mimari
 - Oyun mantığı (scripts/core) görüntüden ayrı. Yöneticiler Autoload (scripts/managers).
 - Metinler localization/strings.csv içinde anahtarla (1. aşamadan itibaren).

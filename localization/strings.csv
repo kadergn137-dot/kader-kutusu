@@ -17,3 +17,7 @@ BTN_NO_DEAL,YOKUM,NO DEAL
 BTN_SWAP,DEĞİŞTİR,SWAP
 BTN_KEEP,KUTUM KALSIN,KEEP MINE
 BTN_AGAIN,YENİ OYUN,PLAY AGAIN
+GIFT_TAG,HEDİYE +,GIFT +
+GIFT_HOLIDAY,2 kişilik hafta sonu tatili,a weekend getaway for two
+GIFT_COFFEE,kahve makinesi,a coffee machine
+MSG_GIFT,Ayrıca hediyen: {0}!,You also win: {0}!

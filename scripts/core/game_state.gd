@@ -8,6 +8,8 @@ const PRIZES: Array[int] = [
 	50000, 75000, 100000, 150000, 200000, 300000, 400000, 500000,
 	750000, 1000000, 1500000, 2500000, 5000000,
 ]
+## Bu ödüller kutudan çıkarsa paranın yanında hediye de kazanılır (çeviri anahtarı).
+const GIFTS := {1: "GIFT_HOLIDAY", 25000: "GIFT_COFFEE"}
 const ROUNDS: Array[int] = [6, 5, 4, 3, 2, 1, 1, 1, 1]
 
 enum Phase { PICK_OWN, OPENING, OFFER, SWAP, ENDED }

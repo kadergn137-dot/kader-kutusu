@@ -78,6 +78,10 @@ func update_prizes(remaining: Array[int], format: Callable) -> void:
 		style.bg_color = color
 		style.border_color = color.lightened(0.35) if alive else Color(0.2, 0.22, 0.32)
 		label.text = format.call(amount)
+		var gift: bool = preload("res://scripts/core/game_state.gd").GIFTS.has(amount)
+		if gift:
+			label.text = tr("GIFT_TAG") + "  " + label.text
+		label.add_theme_font_size_override("font_size", 21 if gift else 27)
 		label.modulate = Color.WHITE if alive else Color(1, 1, 1, 0.25)
 
 
