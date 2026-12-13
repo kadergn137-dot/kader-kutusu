@@ -3,6 +3,7 @@ extends Node3D
 ## Şimdilik hepsi kodla üretilen basit şekillerdir.
 
 const PRIZES := preload("res://scripts/core/game_state.gd").PRIZES
+const PrizeColors := preload("res://scripts/core/prize_colors.gd")
 const BLUE := Color(0.15, 0.45, 1.0)
 const PURPLE := Color(0.6, 0.2, 0.9)
 const FLOOR_Y := -0.6
@@ -10,6 +11,7 @@ const FLOOR_Y := -0.6
 var _camera: Camera3D
 var _prize_labels := {}
 var _screens: Array[SubViewport] = []
+var _crowd_parts: Array[MultiMeshInstance3D] = []
 
 
 func _ready() -> void:
@@ -27,10 +29,21 @@ func update_prizes(remaining: Array[int], format: Callable) -> void:
 		var label: Label = _prize_labels[amount]
 		label.text = format.call(amount)
 		var alive := remaining.has(amount)
-		label.add_theme_color_override("font_color", Color(0.08, 0.05, 0.0) if alive else Color(0.3, 0.33, 0.45))
-		(label.get_parent() as ColorRect).color = Color(1.0, 0.75, 0.25) if alive else Color(0.06, 0.07, 0.14)
+		var color := PrizeColors.color(amount)
+		var text := Color(0.08, 0.05, 0.0) if PrizeColors.group(amount) == 1 else Color.WHITE
+		label.add_theme_color_override("font_color", text if alive else Color(0.3, 0.33, 0.45))
+		(label.get_parent() as ColorRect).color = color if alive else Color(0.06, 0.07, 0.14)
 	for screen in _screens:
 		screen.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+## Seyirci tepkisi: iyi haberde zıplar, kötü haberde çöker.
+func react(good: bool) -> void:
+	for part in _crowd_parts:
+		var tween := create_tween()
+		for i in (3 if good else 1):
+			tween.tween_property(part, "position:y", 0.22 if good else -0.18, 0.18 if good else 0.4)
+			tween.tween_property(part, "position:y", 0.0, 0.18 if good else 0.8)
 
 
 ## Dar ekranlarda (tablet, 4:3) yanlar kesilmesin diye genişliği korur.
@@ -175,6 +188,7 @@ func _crowd(mesh: PrimitiveMesh, places: Array[Vector3], height: float, colors: 
 	var instance := MultiMeshInstance3D.new()
 	instance.multimesh = multi
 	add_child(instance)
+	_crowd_parts.append(instance)
 
 
 func _build_lights() -> void:

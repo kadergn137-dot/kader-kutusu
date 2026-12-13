@@ -21,11 +21,15 @@
 - 1. aşama kodu: scripts/core (game_state, banker), scripts/studio/prize_box, scripts/ui/hud, TR/EN strings.csv, TR/EN düğmesi, tests/test_game.gd (300 oyun, hatasız).
 
 ## Durum
-2. aşama ilk sürüm: scripts/studio/studio.gd (sahne, basamaklar, 3 LED ekran, ödül tablosu artık 3D ekranlarda, MultiMesh seyirci, spot ve ışık huzmeleri). Kullanıcının Windows testi bekleniyor. Web testi yapılmadı.
+2. aşama Windows'ta test edildi (14.12.2026).
+3. aşama adım 1: ödül renkleri (mavi/sarı/kırmızı), banker telefon zili, seyirci tepkisi (sesler kodla üretiliyor). Test bekliyor.
+
+## Kullanıcının istediği TV havası (sırayla)
+1. Her kutunun başında yarışmacı adayı; "şu kutuyu aç" yorumları.
+2. Yürüyüp telefonu açan ve konuşan sunucu.
+3. Daha gerçekçi seyirci ve karakterler (ücretsiz, mobilde çalışan modeller; TV kalitesi beklenmemeli).
+4. Sinematik kamera.
 
 ## Bilinen sorunlar
 - Dokunmatik ve web gerçek cihazda denenmedi.
-- Stüdyo basit şekillerden oluşuyor; model ve dokular sonra.
-
-## Sıradaki
-3. aşama: kutu animasyonları ve sinematik kamera.
+- Sesler ve karakterler geçici/basit.

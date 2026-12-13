@@ -2,6 +2,8 @@ extends Node3D
 ## Oyun kurallarını (GameState) kutulara ve arayüze bağlar.
 
 const GameState := preload("res://scripts/core/game_state.gd")
+const PrizeColors := preload("res://scripts/core/prize_colors.gd")
+const Sound := preload("res://scripts/managers/sound.gd")
 const PrizeBox := preload("res://scripts/studio/prize_box.gd")
 const Hud := preload("res://scripts/ui/hud.gd")
 const Studio := preload("res://scripts/studio/studio.gd")
@@ -11,12 +13,16 @@ var _game: GameState
 var _boxes := {}
 var _hud: Hud
 var _studio: Studio
+var _sound: Sound
+var _ringing := false
 var _end_key := ""
 
 
 func _ready() -> void:
 	get_viewport().physics_object_picking = true
 	TranslationServer.set_locale("tr")
+	_sound = Sound.new()
+	add_child(_sound)
 	_studio = Studio.new()
 	add_child(_studio)
 	_hud = Hud.new()
@@ -55,7 +61,25 @@ func _on_box_clicked(number: int) -> void:
 	if picking_own:
 		_boxes[number].mark_as_own(true)
 	else:
-		_boxes[number].open(_money(_game.amounts[number]))
+		_boxes[number].open(_money(_game.amounts[number]), PrizeColors.color(_game.amounts[number]))
+		var good := PrizeColors.group(_game.amounts[number]) < 2
+		_studio.react(good)
+		_sound.play("cheer" if good else "aww")
+	if _game.phase == GameState.Phase.OFFER:
+		_call_banker()
+	else:
+		_refresh()
+
+
+## Telefon çalar, teklif zil bitince görünür.
+func _call_banker() -> void:
+	_ringing = true
+	_refresh()
+	# Önce açılan kutunun tepkisi duyulsun.
+	await get_tree().create_timer(1.6).timeout
+	_sound.play("ring")
+	await get_tree().create_timer(2.4).timeout
+	_ringing = false
 	_refresh()
 
 
@@ -77,7 +101,7 @@ func _on_answered(yes: bool) -> void:
 		# Kalan bütün kutuları açıp sonucu göster.
 		for number: int in _boxes:
 			if not _game.opened.has(number):
-				_boxes[number].open(_money(_game.amounts[number]))
+				_boxes[number].open(_money(_game.amounts[number]), PrizeColors.color(_game.amounts[number]))
 	_refresh()
 
 
@@ -90,7 +114,8 @@ func _refresh() -> void:
 			_hud.set_message(tr("MSG_OPEN").format([_game.own_box, _game.left_to_open]))
 		GameState.Phase.OFFER:
 			_hud.set_message(tr("MSG_BANKER"))
-			_hud.ask(tr("MSG_OFFER").format([_money(_game.offer)]), "BTN_DEAL", "BTN_NO_DEAL")
+			if not _ringing:
+				_hud.ask(tr("MSG_OFFER").format([_money(_game.offer)]), "BTN_DEAL", "BTN_NO_DEAL")
 		GameState.Phase.SWAP:
 			_hud.set_message(tr("MSG_FINAL"))
 			_hud.ask(tr("MSG_SWAP").format([_game.own_box, _game.other_box()]), "BTN_SWAP", "BTN_KEEP")
@@ -116,5 +141,5 @@ func _toggle_language() -> void:
 	TranslationServer.set_locale(next)
 	for number: int in _boxes:
 		if _game.opened.has(number) or _game.phase == GameState.Phase.ENDED:
-			_boxes[number].open(_money(_game.amounts[number]))
+			_boxes[number].open(_money(_game.amounts[number]), PrizeColors.color(_game.amounts[number]))
 	_refresh()

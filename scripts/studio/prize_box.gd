@@ -40,8 +40,8 @@ func mark_as_own(own: bool) -> void:
 	_material.albedo_color = OWN if own else GOLD
 
 
-func open(amount_text: String) -> void:
-	_material.albedo_color = Color(0.25, 0.22, 0.2)
+func open(amount_text: String, color: Color) -> void:
+	_material.albedo_color = color
 	_label.text = amount_text.replace(" ", "\n")
 	_label.font_size = 34
 	create_tween().tween_property(_lid, "rotation:x", deg_to_rad(-125.0), 0.5)
