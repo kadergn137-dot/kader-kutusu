@@ -8,6 +8,8 @@
 - Turlar: 6,5,4,3,2,1,1,1,1 kutu; her turdan sonra teklif. Son teklif de reddedilirse değiştirme sorusu.
 - Her aşama sonunda çalışan sürüm. Önce oynanış, sonra görsellik.
 
+- Kod deposu: github.com/kadergn137-dot/kader-kutusu (gizli, main dalı). Kullanıcı GitHub Desktop ile günceller.
+
 ## Mimari
 - Oyun mantığı (scripts/core) görüntüden ayrı. Yöneticiler Autoload (scripts/managers).
 - Metinler localization/strings.csv içinde anahtarla (1. aşamadan itibaren).
