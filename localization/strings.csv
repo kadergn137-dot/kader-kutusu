@@ -1,0 +1,19 @@
+keys,tr,en
+MSG_PICK_OWN,Kendi kutunu seç.,Choose your own box.
+MSG_OPEN,Senin kutun: {0}. Açman gereken kutu: {1},Your box: {0}. Boxes to open: {1}
+MSG_BANKER,Bankacı arıyor...,The banker is calling...
+MSG_OFFER,Bankacının teklifi: {0},The banker offers: {0}
+MSG_FINAL,Son karar!,Final decision!
+MSG_SWAP,{0} numaralı kutunu {1} numaralı kutuyla değiştirmek ister misin?,Do you want to swap your box {0} for box {1}?
+MSG_END,Oyun bitti.,Game over.
+END_DEAL,"Teklifi kabul ettin: {0}
+Senin kutunda ({1}) {2} vardı.","You took the deal: {0}
+Your box ({1}) held {2}."
+END_BOX,"Kazandığın ödül: {0}
+({1} numaralı kutu)","You won: {0}
+(box {1})"
+BTN_DEAL,VARIM,DEAL
+BTN_NO_DEAL,YOKUM,NO DEAL
+BTN_SWAP,DEĞİŞTİR,SWAP
+BTN_KEEP,KUTUM KALSIN,KEEP MINE
+BTN_AGAIN,YENİ OYUN,PLAY AGAIN
