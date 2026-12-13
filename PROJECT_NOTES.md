@@ -30,6 +30,10 @@
 3. Daha gerçekçi seyirci ve karakterler (ücretsiz, mobilde çalışan modeller; TV kalitesi beklenmemeli).
 4. Sinematik kamera.
 
+## Görsel tercih (14.12.2026)
+- Ödül tablosu TV'deki gibi: kenarlarda 2D renkli şeritler, ₺ önde. Mavi ≤ ₺10.000, sarı ≤ ₺500.000, kırmızı üstü. 3D yan ekranlar kaldırıldı.
+- Kullanıcı insanlarda %90 gerçekçilik istiyor; yöntem (3D karakter / fotoğraf benzeri 2D) henüz seçilmedi.
+
 ## Bilinen sorunlar
 - Dokunmatik ve web gerçek cihazda denenmedi.
 - Sesler ve karakterler geçici/basit.

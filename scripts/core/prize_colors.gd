@@ -5,9 +5,9 @@ const COLORS: Array[Color] = [Color(0.1, 0.35, 0.95), Color(1.0, 0.75, 0.1), Col
 
 
 static func group(amount: int) -> int:
-	if amount <= 1000:
+	if amount <= 10000:
 		return 0
-	return 1 if amount <= 100000 else 2
+	return 1 if amount <= 500000 else 2
 
 
 static func color(amount: int) -> Color:

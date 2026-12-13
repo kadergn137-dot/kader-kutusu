@@ -2,15 +2,11 @@ extends Node3D
 ## TV stüdyosu: sahne, basamaklar, LED ekranlar, tribünler, ışıklar ve kamera.
 ## Şimdilik hepsi kodla üretilen basit şekillerdir.
 
-const PRIZES := preload("res://scripts/core/game_state.gd").PRIZES
-const PrizeColors := preload("res://scripts/core/prize_colors.gd")
 const BLUE := Color(0.15, 0.45, 1.0)
 const PURPLE := Color(0.6, 0.2, 0.9)
 const FLOOR_Y := -0.6
 
 var _camera: Camera3D
-var _prize_labels := {}
-var _screens: Array[SubViewport] = []
 var _crowd_parts: Array[MultiMeshInstance3D] = []
 
 
@@ -22,19 +18,6 @@ func _ready() -> void:
 	_build_lights()
 	get_viewport().size_changed.connect(_fit_camera)
 	_fit_camera()
-
-
-func update_prizes(remaining: Array[int], format: Callable) -> void:
-	for amount: int in _prize_labels:
-		var label: Label = _prize_labels[amount]
-		label.text = format.call(amount)
-		var alive := remaining.has(amount)
-		var color := PrizeColors.color(amount)
-		var text := Color(0.08, 0.05, 0.0) if PrizeColors.group(amount) == 1 else Color.WHITE
-		label.add_theme_color_override("font_color", text if alive else Color(0.3, 0.33, 0.45))
-		(label.get_parent() as ColorRect).color = color if alive else Color(0.06, 0.07, 0.14)
-	for screen in _screens:
-		screen.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
 ## Seyirci tepkisi: iyi haberde zıplar, kötü haberde çöker.
@@ -92,10 +75,6 @@ func _build_stage() -> void:
 
 
 func _build_screens() -> void:
-	var half := PRIZES.size() / 2
-	_build_prize_screen(PRIZES.slice(0, half), -5.6)
-	_build_prize_screen(PRIZES.slice(half), 5.6)
-
 	# Arkadaki büyük ekran
 	var frame := _glowing(PURPLE)
 	_box(Vector3(8.3, 2.0, 0.1), Vector3(0, 4.25, -3.62), frame)
@@ -111,41 +90,6 @@ func _build_screens() -> void:
 	for x: float in [-4.7, 4.7]:
 		for i in 5:
 			_box(Vector3(0.08, 6.0, 0.08), Vector3(x + i * 0.28 * signf(x), 2.4, -3.9), _glowing(BLUE if i % 2 == 0 else PURPLE))
-
-
-func _build_prize_screen(amounts: Array[int], x: float) -> void:
-	var viewport := SubViewport.new()
-	viewport.size = Vector2i(300, 13 * 48 + 8)
-	viewport.disable_3d = true
-	add_child(viewport)
-	_screens.append(viewport)
-	for i in amounts.size():
-		var background := ColorRect.new()
-		background.position = Vector2(8, 8 + i * 48)
-		background.size = Vector2(284, 42)
-		viewport.add_child(background)
-		var label := Label.new()
-		label.add_theme_font_size_override("font_size", 32)
-		label.size = background.size
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		background.add_child(label)
-		_prize_labels[amounts[i]] = label
-
-	var screen := Node3D.new()
-	screen.position = Vector3(x, 1.85, 0.6)
-	screen.rotation_degrees.y = -16.0 * signf(x)
-	add_child(screen)
-	_box(Vector3(2.42, 4.94, 0.08), Vector3(0, 0, -0.06), _glowing(BLUE), screen)
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_texture = viewport.get_texture()
-	var quad := QuadMesh.new()
-	quad.size = Vector2(2.3, 4.84)
-	quad.material = material
-	var instance := MeshInstance3D.new()
-	instance.mesh = quad
-	screen.add_child(instance)
 
 
 ## Seyirciler MultiMesh ile çizilir: yüzlerce kopya, tek çizim.

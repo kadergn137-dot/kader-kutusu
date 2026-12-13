@@ -62,7 +62,7 @@ func _on_box_clicked(number: int) -> void:
 		_boxes[number].mark_as_own(true)
 	else:
 		_boxes[number].open(_money(_game.amounts[number]), PrizeColors.color(_game.amounts[number]))
-		var good := PrizeColors.group(_game.amounts[number]) < 2
+		var good: bool = _game.amounts[number] < 100000
 		_studio.react(good)
 		_sound.play("cheer" if good else "aww")
 	if _game.phase == GameState.Phase.OFFER:
@@ -106,7 +106,7 @@ func _on_answered(yes: bool) -> void:
 
 
 func _refresh() -> void:
-	_studio.update_prizes(_game.remaining_amounts(), _money)
+	_hud.update_prizes(_game.remaining_amounts(), _money)
 	match _game.phase:
 		GameState.Phase.PICK_OWN:
 			_hud.set_message(tr("MSG_PICK_OWN"))
@@ -133,7 +133,7 @@ func _money(amount: int) -> String:
 	while digits.length() > 3:
 		result = separator + digits.right(3) + result
 		digits = digits.left(-3)
-	return digits + result + " TL"
+	return "₺" + digits + result
 
 
 func _toggle_language() -> void:
